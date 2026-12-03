@@ -17,7 +17,11 @@ def find(values: list[int], target: int) -> int | None:
         find([4, 9, 2, 9, 5], 7) returns None
     """
     # TODO (Task 1): Implement a search for the first occurrence.
-    raise NotImplementedError
+    for index in range(len(values)):
+        if values[index] == target:
+            return index
+
+    return None
 
 
 def is_descending(values: list[float]) -> bool:
@@ -28,7 +32,11 @@ def is_descending(values: list[float]) -> bool:
     An empty or one-element list returns True.
     """
     # TODO (Task 2): Check adjacent values for a violation of the rule.
-    raise NotImplementedError
+    for index in range(1, len(values)):
+        if values[index] >= values[index - 1]:
+            return False
+
+    return True
 
 
 def index_of_largest(values: list[int]) -> int | None:
@@ -37,7 +45,16 @@ def index_of_largest(values: list[int]) -> int | None:
     If the largest value occurs more than once, return its first index.
     """
     # TODO (Task 3): Track the index of the largest value seen so far.
-    raise NotImplementedError
+    if len(values) == 0:
+        return None
+
+    largest_index = 0
+
+    for index in range(1, len(values)):
+        if values[index] > values[largest_index]:
+            largest_index = index
+
+    return largest_index
 
 
 def largest_between(values: list[int], lower: int, upper: int) -> int | None:
@@ -49,4 +66,22 @@ def largest_between(values: list[int], lower: int, upper: int) -> int | None:
     beyond the end of the list to len(values) - 1.
     """
     # TODO (Task 4): Adjust boundaries and search the valid index range.
-    raise NotImplementedError
+    if len(values) == 0 or lower > upper:
+        return None
+
+    if lower < 0:
+        lower = 0
+
+    if upper >= len(values):
+        upper = len(values) - 1
+
+    if lower > upper:
+        return None
+
+    largest_index = lower
+
+    for index in range(lower + 1, upper + 1):
+        if values[index] > values[largest_index]:
+            largest_index = index
+
+    return largest_index
